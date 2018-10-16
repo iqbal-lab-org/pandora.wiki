@@ -38,5 +38,7 @@ Wrote a script to randomly select a given number of reads that map (100 default)
 Ran this script to generate the toy fastq file `/nfs/leia/research/iqbal/mbhall/Projects/Pandora_variation/Analysis/Pandora/toy.fastq`
 
 ```sh
-python3 subset_bam.py --input toy.sorted.bam --output toy.fastq
+script=/nfs/leia/research/iqbal/mbhall/Projects/Pandora_variation/Analysis/Pandora/subset_bam.py
+out=/nfs/leia/research/iqbal/mbhall/Projects/Pandora_variation/Analysis/Pandora/toy.fastq
+python3 "$script" --input toy.sorted.bam --output "$out"
 ```
