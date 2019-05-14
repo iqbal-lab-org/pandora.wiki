@@ -31,5 +31,10 @@ lcov --directory . --capture \
 ## Generate the report
 ```sh
 genhtml --show-details --legend pandora_test.info
+# mac
+open index.html
+# linux
+google-chrome index.html
+# or
+firefox index.html
 ```
-And then open the `index.html` file generated in that directory.
