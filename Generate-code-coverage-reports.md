@@ -28,6 +28,18 @@ lcov --directory . --capture \
 ```
 `lcov` on your system may or may not raise an error with the `--exclude` arguments as these may have different paths to your system. You can remove them if you want but keep in the mind the coverage report will contain a bunch of other files not related to pandora. For example, if using Linux, you wont need to exclude the Xcode directory.
 
+## Generate the report
+```sh
+genhtml --show-details --legend pandora_test.info
+# mac
+open index.html
+# linux
+google-chrome index.html
+# or
+firefox index.html
+```
+
+
 ## Alternative way to filter coverage information
 
 With this, you can capture all the information one time, then filter it with what you want to filter and build the report on the filtered info.
@@ -45,15 +57,4 @@ lcov --remove pandora_test.info -o pandora_test.filtered.info '/usr/include/*' '
 Generate report with the filtered .info:
 ```
 genhtml --show-details --legend pandora_test.filtered.info
-```
-
-## Generate the report
-```sh
-genhtml --show-details --legend pandora_test.info
-# mac
-open index.html
-# linux
-google-chrome index.html
-# or
-firefox index.html
 ```
