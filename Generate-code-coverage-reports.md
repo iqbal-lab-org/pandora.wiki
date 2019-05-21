@@ -56,5 +56,7 @@ lcov --remove pandora_test.info -o pandora_test.filtered.info '/usr/include/*' '
 
 Generate report with the filtered .info:
 ```
-genhtml --show-details --legend pandora_test.filtered.info
+genhtml --show-details --legend pandora_test.filtered.info --output-directory lcov_report
 ```
+
+Output will be at `lcov_report`
