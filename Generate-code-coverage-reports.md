@@ -51,7 +51,7 @@ lcov --directory . --capture --output-file pandora_test.info
 
 Create a filtered .info (change what you want to filter out):
 ```
-lcov --remove pandora_test.info -o pandora_test.filtered.info '/usr/include/*' '/pandora/build_debug/include/*' '/pandora/build_debug/test/*'
+lcov --remove pandora_test.info -o pandora_test.filtered.info '/usr/include/*' '/pandora/build_debug/include/*' '/pandora/build_debug/test/*' '*_main.cpp'
 ```
 
 Generate report with the filtered .info:
