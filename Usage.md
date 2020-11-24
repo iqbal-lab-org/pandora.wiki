@@ -1,9 +1,8 @@
-# Usage
-## Population Reference Graphs
+# Population Reference Graphs
 Pandora assumes you have already constructed a fasta-like file of graphs, one entry for each gene/ genome region of interest.
 If you haven't, you will need a multiple sequence alignment for each graph. Precompiled collections of MSA representing othologous gene clusters for a number of species can be downloaded from [here](http://pangenome.de/) and converted to graphs using the pipeline from [here](https://github.com/rmcolq/make_prg).
 
-## Build index
+# Build index
 Takes a fasta-like file of PanRG sequences and constructs an index, and a directory of gfa files to be used by `pandora map` or `pandora compare`. These are output in the same directory as the PanRG file.
 
       Usage: pandora index [options] <PanRG>
@@ -15,7 +14,7 @@ Takes a fasta-like file of PanRG sequences and constructs an index, and a direct
 
 The index stores (w,k)-minimizers for each PanRG path found. These parameters can be specified, but default to w=14, k=15.
 
-## Map reads to index
+# Map reads to index
 This takes a fasta/q of Nanopore or Illumina reads and compares to the index. It infers which of the PanRG genes/elements is present, and for those that are present it outputs the inferred sequence and a genotyped VCF.
 
       Usage: pandora map -p PanRG_FILE -r READ_FILE -o OUTDIR <option(s)>
@@ -41,7 +40,7 @@ This takes a fasta/q of Nanopore or Illumina reads and compares to the index. It
        --denovo_kmer_size INT           Kmer size to use for denovo discovery, default 11
        --log_level LEVEL                Verbosity for logging, use "debug" for more output
 
-## Compare reads from several samples
+# Compare reads from several samples
 This takes Nanopore or Illumina read fasta/q for a number of samples, mapping each to the index. It infers which of the PanRG genes/elements is present in each sample, and outputs a presence/absence pangenome matrix, the inferred sequences for each sample and a genotyped multisample pangenome VCF.
 
       Usage: pandora compare -p PanRG_FILE -r READ_INDEX -o OUTDIR <option(s)>
