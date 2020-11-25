@@ -1,3 +1,16 @@
+[TOC]: #
+
+# Table of Contents
+  - [Synopsis](#synopsis)
+  - [Population Reference Graphs](#population-reference-graphs)
+  - [Build index](#build-index)
+  - [Map reads to index](#map-reads-to-index)
+  - [Compare reads from several samples](#compare-reads-from-several-samples)
+  - [Discover novel variants](#discover-novel-variants)
+
+
+# Synopsis
+
 ```
 $ pandora --help
 Pandora: Pan-genome inference and genotyping with long noisy or short accurate reads.
