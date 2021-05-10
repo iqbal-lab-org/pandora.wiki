@@ -196,16 +196,17 @@ Genotyping:
 # Discover novel variants
 
 This will look for regions in the pangraph where the reads do not map
-and attempt to locally assemble these regions to find novel variants.
+and attempt to locally assemble these regions to find novel variants.  
+The input file is the same as for [`compare`](#compare-reads-from-several-samples) - i.e. can handle multiple samples at a time.
 
 ```
 $ pandora discover --help
 Quasi-map reads to an indexed PRG, infer the sequence of present loci in the sample and discover novel variants.
-Usage: pandora discover [OPTIONS] <TARGET> <QUERY>
+Usage: src/ext/pandora discover [OPTIONS] <TARGET> <QUERY_IDX>
 
 Positionals:
   <TARGET> FILE [required]    An indexed PRG file (in fasta format)
-  <QUERY> FILE [required]     Fast{a,q} file containing reads to quasi-map
+  <QUERY_IDX> FILE [required] A tab-delimited file where each line is a sample identifier followed by the path to the fast{a,q} of reads for that sample
 
 Options:
   -h,--help                   Print this help message and exit
