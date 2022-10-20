@@ -90,3 +90,14 @@ Non-self-explanatory column description:
 * `nmatch`: number of matching minimisers between query and prg in the alignment;
 * `alen`: total number of minimisers between query and prg in the alignment;
 * `mapq`: not available (always 255);
+
+# Discover
+
+## Racon input and output files
+
+These files are only produced with the `--keep-extra-debugging-files` option. These files will be in the `denovo` directory inside the sample directory. They describe the input files to `minimap2` and `racon`, and `racon` output files:
+
+* `<gene>.consensus.fa`: the `pandora` consensus for the specified `<gene>`. This is the sequence to be corrected by `racon`;
+* `<gene>.reads.fa`: the segments of the reads, flanked by `2*k` bases, that `pandora` inferred that map to the specified `<gene>`;
+* `<gene>.minimap2.out.paf`: the result of mapping `<gene>.reads.fa` to `<gene>.consensus.fa` using `minimap2`;
+* `<gene>.consensus.racon.<X>_rounds.fa`: the resulting polished sequence by inputting `<gene>.consensus.fa` and `<gene>.minimap2.out.paf` to `racon`. `<X>` denotes the number of rounds `racon` was run;
