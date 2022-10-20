@@ -1,6 +1,6 @@
 # Mapping
 
-For every sample `pandora` maps reads to, it will create all these files in the sample directory. Each file is described here.
+For every sample `pandora` maps reads to, it will create all these files in the sample directory. This should be enough information to understand exactly how `pandora` is mapping reads to PRGs. Each file is described here.
 
 ## SAM (`<sample>.filtered.sam`)
 
