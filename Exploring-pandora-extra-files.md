@@ -1,6 +1,8 @@
+# Mapping
+
 For every sample `pandora` maps reads to, it will create all these files in the sample directory. Each file is described here.
 
-# SAM (`<sample>.filtered.sam`)
+## SAM (`<sample>.filtered.sam`)
 
 This is a standard file format, and its specification can be found [here](https://samtools.github.io/hts-specs/SAMv1.pdf). Each extra SAM fields are explained in the header, so this explanation will be omitted here. Some particularities that `pandora` assumes when creating the SAM file:
 
@@ -29,7 +31,7 @@ simulated_read_1	0	GC00006032	161	255	11H86=3H	*	0	0	TGGCTAATCACCACATTGGCATTTATG
 simulated_read_2	16	GC00006032	93	255	8H79=13H	*	0	0	AAGCGCGTTGATATTTTTAATTATTAACAAGCAACATCATGCTAATACAGACATACAAGGAGATCATCTCTCTTTGCCT	*	LF:Z:CCCGCGCTTATAT	RF:Z:GTTTTTTA	MP:i:0	MM:i:11	PP:Z:1{[93, 108)}->1{[86, 101)}->1{[82, 97)}->1{[79, 94)}->1{[67, 82)}->1{[66, 81)}->1{[61, 76)}->1{[58, 73)}->1{[52, 67)}->1{[43, 58)}->1{[29, 44)}->	NM:i:0	AS:i:79	nn:i:79	cm:i:11
 ```
 
-# Minimatches file (`<sample>.minimatches`)
+## Minimatches file (`<sample>.minimatches`)
 
 This file is only produced with the `--keep-extra-debugging-files` option. This file describes all minimizers `pandora` found between reads and PRGs. Below is an excerpt of a `pandora .minimatches` file. The columns are self-explanatory:
 
@@ -40,9 +42,9 @@ ACGGCATGGGGGAGG	simulated_read_0	9	24	+	GC00010897	3{[347, 360)[369, 370)[374, 3
 TGCCGACCTCCCCCA	simulated_read_0	15	30	-	GC00010897	3{[353, 360)[369, 370)[374, 381)}	-
 ```
 
-# Clusters definition report (`<sample>.clusters_def_report`)
+## Clusters definition report (`<sample>.clusters_def_report`)
 
-This file is only produced with the `--keep-extra-debugging-files` option. This file describes which clusters `pandora` defined with respect to the minimizers it found, described in the previous file. Below is an excerpt of a `pandora .clusters_def_report` file:
+This file is only produced with the `--keep-extra-debugging-files` option. This file describes which clusters `pandora` defined with respect to the minimizers it found, described in the [minimatches file](#minimatches-file-sampleminimatches). Below is an excerpt of a `pandora .clusters_def_report` file:
 
 ```
 read	prg	status	cluster_size	nb_of_repeated_mini	nb_of_unique_mini	length_based_threshold	min_cluster_size	distances_between_hits
@@ -58,9 +60,9 @@ Non-self-explanatory column description:
 * `min_cluster_size`: the parameter `--min-cluster-size`;
 * `distances_between_hits`: distance between minimizer hits in the read;
 
-# Clusters filter report (`<sample>.clusters_filter_report`)
+## Clusters filter report (`<sample>.clusters_filter_report`)
 
-This file is only produced with the `--keep-extra-debugging-files` option. This file describes which clusters `pandora` kept or filtered out. This is a filter on the clusters describe in the previous file. Below is an excerpt of a `pandora .clusters_filter_report` file. The columns are self-explanatory:
+This file is only produced with the `--keep-extra-debugging-files` option. This file describes which clusters `pandora` kept or filtered out. This is a filter on the clusters described in the [clusters definition report](#clusters-definition-report-sampleclusters_def_report). Below is an excerpt of a `pandora .clusters_filter_report` file. The columns are self-explanatory:
 
 ```
 read	prg	cluster_size	status
@@ -69,7 +71,7 @@ simulated_read_1	GC00006032	10	kept
 simulated_read_2	GC00006032	11	kept
 ```
 
-# Minimizer PAF (`<sample>.minipaf`)
+## Minimizer PAF (`<sample>.minipaf`)
 
 This file is only produced with the `--keep-extra-debugging-files` option. This file describes the minimizer alignment between a read and a PRG. When working on the base space, this is a standard file format, and its specification can be found [here](https://cran.r-project.org/web/packages/pafr/vignettes/Introduction_to_pafr.html). The `pandora .minipaf` file is similar to the standard `PAF`, but works on the minimiser space, and it has less columns. Below is an excerpt of a `pandora .minipaf` file:
 
