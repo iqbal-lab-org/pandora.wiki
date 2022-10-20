@@ -15,7 +15,7 @@ Below is an excerpt of a `pandora` SAM file:
 ```
 @SQ	SN:GC00006032	LN:312
 @SQ	SN:GC00010897	LN:491
-@PG	ID:pandora	PN:pandora	VN:0.9.2	CL: ../cmake-build-debug-coverage/pandora compare --keep-extra-debugging-files --threads 1 --genotype -o out/output_toy_example_no_denovo out/prgs/pangenome.prg.fa reads/read_index.tsv 
+@PG	ID:pandora	PN:pandora	VN:0.9.2	CL: ../cmake-build-debug-coverage/pandora compare --debugging-files --threads 1 --genotype -o out/output_toy_example_no_denovo out/prgs/pangenome.prg.fa reads/read_index.tsv 
 @CO	The reference length (in @SQ header lines) and the POS field refer to the string representation of the PRGs
 @CO	LF: left flank sequence, the sequence before the first mapped kmer, soft-clipped, max 30 bps
 @CO	RF: right flank sequence, the sequence after the last mapped kmer, soft-clipped, max 30 bps
@@ -33,7 +33,7 @@ simulated_read_2	16	GC00006032	93	255	8H79=13H	*	0	0	AAGCGCGTTGATATTTTTAATTATTAA
 
 ## Minimatches file (`<sample>.minimatches`)
 
-This file is only produced with the `--keep-extra-debugging-files` option. This file describes all minimizers `pandora` found between reads and PRGs. Below is an excerpt of a `pandora .minimatches` file. The columns are self-explanatory:
+This file is only produced with the `--debugging-files` option. This file describes all minimizers `pandora` found between reads and PRGs. Below is an excerpt of a `pandora .minimatches` file. The columns are self-explanatory:
 
 ```
 kmer	read	read_start	read_end	read_strand	prg	prg_path	prg_strand
@@ -44,7 +44,7 @@ TGCCGACCTCCCCCA	simulated_read_0	15	30	-	GC00010897	3{[353, 360)[369, 370)[374, 
 
 ## Clusters definition report (`<sample>.clusters_def_report`)
 
-This file is only produced with the `--keep-extra-debugging-files` option. This file describes which clusters `pandora` defined with respect to the minimizers it found, described in the [minimatches file](#minimatches-file-sampleminimatches). Below is an excerpt of a `pandora .clusters_def_report` file:
+This file is only produced with the `--debugging-files` option. This file describes which clusters `pandora` defined with respect to the minimizers it found, described in the [minimatches file](#minimatches-file-sampleminimatches). Below is an excerpt of a `pandora .clusters_def_report` file:
 
 ```
 read	prg	status	cluster_size	nb_of_repeated_mini	nb_of_unique_mini	length_based_threshold	min_cluster_size	distances_between_hits
@@ -62,7 +62,7 @@ Non-self-explanatory column description:
 
 ## Clusters filter report (`<sample>.clusters_filter_report`)
 
-This file is only produced with the `--keep-extra-debugging-files` option. This file describes which clusters `pandora` kept or filtered out. This is a filter on the clusters described in the [clusters definition report](#clusters-definition-report-sampleclusters_def_report). Below is an excerpt of a `pandora .clusters_filter_report` file. The columns are self-explanatory:
+This file is only produced with the `--debugging-files` option. This file describes which clusters `pandora` kept or filtered out. This is a filter on the clusters described in the [clusters definition report](#clusters-definition-report-sampleclusters_def_report). Below is an excerpt of a `pandora .clusters_filter_report` file. The columns are self-explanatory:
 
 ```
 read	prg	cluster_size	status
@@ -73,7 +73,7 @@ simulated_read_2	GC00006032	11	kept
 
 ## Minimizer PAF (`<sample>.minipaf`)
 
-This file is only produced with the `--keep-extra-debugging-files` option. This file describes the minimizer alignment between a read and a PRG. When working on the base space, this is a standard file format, and its specification can be found [here](https://cran.r-project.org/web/packages/pafr/vignettes/Introduction_to_pafr.html). The `pandora .minipaf` file is similar to the standard `PAF`, but works on the minimiser space, and it has less columns. Below is an excerpt of a `pandora .minipaf` file:
+This file is only produced with the `--debugging-files` option. This file describes the minimizer alignment between a read and a PRG. When working on the base space, this is a standard file format, and its specification can be found [here](https://cran.r-project.org/web/packages/pafr/vignettes/Introduction_to_pafr.html). The `pandora .minipaf` file is similar to the standard `PAF`, but works on the minimiser space, and it has less columns. Below is an excerpt of a `pandora .minipaf` file:
 
 ```
 qname	qmlen	qmstart	qmend	qmstrands	prg	nmatch	alen	mapq
@@ -95,7 +95,7 @@ Non-self-explanatory column description:
 
 ## Racon input and output files
 
-These files are only produced with the `--keep-extra-debugging-files` option. These files will be in the `denovo` directory inside the sample directory. They describe the input files to `minimap2` and `racon`, and `racon` output files:
+These files are only produced with the `--debugging-files` option. These files will be in the `denovo` directory inside the sample directory. They describe the input files to `minimap2` and `racon`, and `racon` output files:
 
 * `<gene>.consensus.fa`: the `pandora` consensus for the specified `<gene>`. This is the sequence to be corrected by `racon`;
 * `<gene>.reads.fa`: the segments of the reads, flanked by `2*k` bases, that `pandora` inferred that map to the specified `<gene>`;
