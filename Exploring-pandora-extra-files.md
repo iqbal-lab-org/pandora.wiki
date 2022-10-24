@@ -6,7 +6,7 @@ For every sample `pandora` maps reads to, it will create all these files in the 
 
 This is a standard file format, and its specification can be found [here](https://samtools.github.io/hts-specs/SAMv1.pdf). Each extra SAM fields are explained in the header, so this explanation will be omitted here. Some particularities that `pandora` assumes when creating the SAM file:
 
-1. The reference length (in @SQ header lines) and the `POS` field refer to the string representation of the PRGs;
+1. The reference length (in @SQ header lines) and the `POS` field refer to the string representation of the PRGs. `POS` is 1-based;
 2. The only flags `pandora` might set are: 1) `0x4`: segment unmapped; 2) `0x10`: `SEQ` being reverse complemented. If `0x10` is set, then not only `SEQ` is reverse complemented, but also the left and right flanks (`LF` and `RF` fields) are reverse complemented and swapped;
 3. The `CIGAR` string is composed only hard-clipping (`H`), sequence match (`=`) or sequence mismatches (`X`) operations. All read bases before the first hit and after the last hit in the mapping are hard-clipped. Read bases covered by a hit are assigned `=`, otherwise `X`.
 
@@ -33,7 +33,7 @@ simulated_read_2	16	GC00006032	93	255	8H79=13H	*	0	0	AAGCGCGTTGATATTTTTAATTATTAA
 
 ## Minimatches file (`<sample>.minimatches`)
 
-This file is only produced with the `--debugging-files` option. This file describes all minimizers `pandora` found between reads and PRGs. Below is an excerpt of a `pandora .minimatches` file. The columns are self-explanatory:
+This file is only produced with the `--debugging-files` option. This file describes all minimizers `pandora` found between reads and PRGs. Below is an excerpt of a `pandora .minimatches` file. The columns are self-explanatory. `read_start` and `read_end` are 0-based:
 
 ```
 kmer	read	read_start	read_end	read_strand	prg	prg_path	prg_strand
